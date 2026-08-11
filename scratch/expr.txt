@@ -1,0 +1,282 @@
+Expr in src/screens/public/PublicHomeScreen.tsx:33: {features.map((feature, i) => (
+            <TouchableOpacity key={i} style={[styles.card, { borderTopColor: feature.color, borderTopWidth: 4 }]}>
+              <Icon name={feature.icon} size={32} color={feature.color} />
+              <Text style={styles.cardTitle}>{feature.title}</Text>
+            </TouchableOpacity>
+          ))}
+Expr in src/screens/official/TasksScreen.tsx:29: {/* Header */}
+Expr in src/screens/official/TasksScreen.tsx:37: {/* Search and Date Row */}
+Expr in src/screens/official/TasksScreen.tsx:57: {/* Segmented Control */}
+Expr in src/screens/official/TasksScreen.tsx:59: {['Assigned Tasks', 'Past Tasks'].map((tab) => (
+          <TouchableOpacity 
+            key={tab} 
+            style={[styles.segmentBtn, activeTab === tab && styles.segmentBtnActive]}
+            onPress={() => setActiveTab(tab)}
+          >
+            <Text style={[styles.segmentText, activeTab === tab && styles.segmentTextActive]}>
+              {tab}
+            </Text>
+          </TouchableOpacity>
+        ))}
+Expr in src/screens/official/TasksScreen.tsx:72: {/* Tasks List */}
+Expr in src/screens/official/TasksScreen.tsx:74: {filteredTasks.length > 0 ? (
+          filteredTasks.map(task => (
+            <View key={task.id} style={styles.taskCard}>
+              <View style={styles.taskHeader}>
+                <Text style={styles.taskTitle}>{task.title}</Text>
+                <TouchableOpacity style={styles.completeBtn}>
+                  <Icon name="check" size={16} color="#FFF" />
+                </TouchableOpacity>
+              </View>
+              <Text style={styles.taskTime}>Scheduled: {task.time}</Text>
+            </View>
+          ))
+        ) : (
+          <View style={styles.emptyState}>
+            <View style={styles.checkIconContainer}>
+              <Icon name="check" size={40} color="#748c94" />
+            </View>
+            <Text style={styles.emptyText}>No tasks found.</Text>
+          </View>
+        )}
+Expr in src/screens/official/TasksScreen.tsx:96: {showDatePicker && (
+        <DateTimePicker
+          value={date}
+          mode="date"
+          display="default"
+          onValueChange={(event, selectedDate) => {
+            setShowDatePicker(Platform.OS === 'ios');
+            if (selectedDate) setDate(selectedDate);
+          }}
+          onDismiss={() => setShowDatePicker(false)}
+        />
+      )}
+Expr in src/screens/official/StaffDashboard.tsx:18: {name === 'Profile' && (
+        <TouchableOpacity style={styles.logoutBtn} onPress={logout}>
+          <Text style={styles.logoutText}>Logout</Text>
+        </TouchableOpacity>
+      )}
+Expr in src/screens/official/SBODashboard.tsx:21: {['Patrol Log', 'Forest Detections', 'Wildlife Sighting', 'SOS Alert'].map((item, i) => (
+            <TouchableOpacity key={i} style={styles.card}>
+              <Text style={styles.cardTitle}>{item}</Text>
+            </TouchableOpacity>
+          ))}
+Expr in src/screens/official/RosterScreen.tsx:66: {/* Header */}
+Expr in src/screens/official/RosterScreen.tsx:78: {/* Stats Section */}
+Expr in src/screens/official/RosterScreen.tsx:111: {/* Calendar Strip */}
+Expr in src/screens/official/RosterScreen.tsx:113: {weekDays.map((item) => {
+            const isSelected = selectedDate === item.date;
+            return (
+              <TouchableOpacity
+                key={item.date}
+                style={styles.dayContainer}
+                onPress={() => setSelectedDate(item.date)}
+              >
+                <Text style={[styles.dayText, isSelected && styles.dayTextActive]}>{item.day}</Text>
+                <View style={[styles.dateCircle, isSelected && styles.dateCircleActive]}>
+                  <Text style={[styles.dateText, isSelected && styles.dateTextActive]}>{item.date}</Text>
+                </View>
+              </TouchableOpacity>
+            );
+          })}
+Expr in src/screens/official/RosterScreen.tsx:133: {/* Timeline Header */}
+Expr in src/screens/official/RosterScreen.tsx:142: {/* Timeline Empty State */}
+Expr in src/screens/official/RosterScreen.tsx:149: {/* Leave Application Modal */}
+Expr in src/screens/official/RosterScreen.tsx:158: {/* Modal Header */}
+Expr in src/screens/official/RosterScreen.tsx:166: {/* Leave Type */}
+Expr in src/screens/official/RosterScreen.tsx:169: {['Sick', 'Personal', 'Annual'].map((type) => (
+                <TouchableOpacity
+                  key={type}
+                  style={[styles.leaveTypeBtn, leaveType === type && styles.leaveTypeBtnActive]}
+                  onPress={() => setLeaveType(type)}
+                >
+                  <Text style={[styles.leaveTypeText, leaveType === type && styles.leaveTypeTextActive]}>{type}</Text>
+                </TouchableOpacity>
+              ))}
+Expr in src/screens/official/RosterScreen.tsx:180: {/* Dates */}
+Expr in src/screens/official/RosterScreen.tsx:198: {/* Reason */}
+Expr in src/screens/official/RosterScreen.tsx:210: {/* Supporting Document */}
+Expr in src/screens/official/RosterScreen.tsx:212: {fileName ? (
+              <View style={styles.fileSelectedContainer}>
+                <Icon name="file-document-outline" size={20} color="#2D6A4F" />
+                <Text style={styles.fileSelectedText}>{fileName}</Text>
+                <TouchableOpacity onPress={() => setFileName('')}>
+                  <Icon name="close" size={20} color="#EF4444" />
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <View style={styles.documentRow}>
+                <TouchableOpacity style={styles.documentBtn} onPress={() => pickImage(true)}>
+                  <Icon name="camera-outline" size={20} color="#2D6A4F" />
+                  <Text style={styles.documentBtnText}>Camera</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.documentBtn} onPress={() => pickImage(false)}>
+                  <Icon name="image-outline" size={20} color="#2D6A4F" />
+                  <Text style={styles.documentBtnText}>Gallery</Text>
+                </TouchableOpacity>
+              </View>
+            )}
+Expr in src/screens/official/RosterScreen.tsx:233: {/* Submit Button */}
+Expr in src/screens/official/RosterScreen.tsx:241: {showStartDatePicker && (
+        <DateTimePicker
+          value={startDate}
+          mode="date"
+          display="default"
+          onValueChange={(event, date) => {
+            setShowStartDatePicker(Platform.OS === 'ios');
+            if (date) setStartDate(date);
+          }}
+          onDismiss={() => setShowStartDatePicker(false)}
+        />
+      )}
+Expr in src/screens/official/RosterScreen.tsx:253: {showEndDatePicker && (
+        <DateTimePicker
+          value={endDate}
+          mode="date"
+          display="default"
+          onValueChange={(event, date) => {
+            setShowEndDatePicker(Platform.OS === 'ios');
+            if (date) setEndDate(date);
+          }}
+          onDismiss={() => setShowEndDatePicker(false)}
+        />
+      )}
+Expr in src/screens/official/RangerDashboard.tsx:21: {['Staff Roster', 'Leave Approvals', 'Work Proposals', 'Incident Reports'].map((item, i) => (
+            <TouchableOpacity key={i} style={styles.card}>
+              <Text style={styles.cardTitle}>{item}</Text>
+            </TouchableOpacity>
+          ))}
+Expr in src/screens/official/ProfileScreen.tsx:13: {/* Header */}
+Expr in src/screens/official/ProfileScreen.tsx:18: {/* Profile Card */}
+Expr in src/screens/official/ProfileScreen.tsx:33: {/* This Month Section */}
+Expr in src/screens/official/ProfileScreen.tsx:59: {/* General Section */}
+Expr in src/screens/official/ProfileScreen.tsx:85: {/* Legal & About Section */}
+Expr in src/screens/official/ProfileScreen.tsx:116: {/* Bottom spacing for Tab bar */}
+Expr in src/screens/official/GateLogsScreen.tsx:29: {/* Header */}
+Expr in src/screens/official/GateLogsScreen.tsx:43: {/* Segmented Control */}
+Expr in src/screens/official/GateLogsScreen.tsx:45: {['Pending Arrivals', 'Activity Log'].map((tab) => (
+          <TouchableOpacity
+            key={tab}
+            style={[styles.segmentBtn, activeTab === tab && styles.segmentBtnActive]}
+            onPress={() => setActiveTab(tab)}
+          >
+            <Text style={[styles.segmentText, activeTab === tab && styles.segmentTextActive]}>
+              {tab}
+            </Text>
+          </TouchableOpacity>
+        ))}
+Expr in src/screens/official/GateLogsScreen.tsx:58: {/* Filters */}
+Expr in src/screens/official/GateLogsScreen.tsx:61: {['Stay', 'Gatepass', 'Trek', 'Safari'].map((filter) => {
+            const isActive = activeFilters.includes(filter);
+            return (
+              <TouchableOpacity 
+                key={filter} 
+                style={[styles.filterChip, isActive && styles.filterChipActive]}
+                onPress={() => {
+                  if (isActive) {
+                    setActiveFilters(activeFilters.filter(f => f !== filter));
+                  } else {
+                    setActiveFilters([...activeFilters, filter]);
+                  }
+                }}
+              >
+                <Text style={[styles.filterText, isActive && styles.filterTextActive]}>{filter}</Text>
+              </TouchableOpacity>
+            );
+          })}
+Expr in src/screens/official/GateLogsScreen.tsx:82: {/* Logs List */}
+Expr in src/screens/official/GateLogsScreen.tsx:84: {filteredLogs.length > 0 ? (
+          filteredLogs.map(log => (
+            <View key={log.id} style={styles.logCard}>
+              <View style={styles.logHeader}>
+                <Text style={styles.logType}>{log.type}</Text>
+                <Text style={styles.logTime}>{log.time}</Text>
+              </View>
+              <Text style={styles.logDetails}>{log.details}</Text>
+            </View>
+          ))
+        ) : (
+          <View style={styles.emptyState}>
+            <View style={styles.clockIconContainer}>
+              <Icon name="clock-time-four-outline" size={40} color="#748c94" />
+            </View>
+            <Text style={styles.emptyText}>No logs found for this selection.</Text>
+          </View>
+        )}
+Expr in src/screens/official/GateLogsScreen.tsx:104: {showDatePicker && (
+        <DateTimePicker
+          value={date}
+          mode="date"
+          display="default"
+          onValueChange={(event, selectedDate) => {
+            setShowDatePicker(Platform.OS === 'ios');
+            if (selectedDate) setDate(selectedDate);
+          }}
+          onDismiss={() => setShowDatePicker(false)}
+        />
+      )}
+Expr in src/screens/official/DivisionDashboard.tsx:21: {['Division Metrics', 'Revenue Reports', 'Staff Overview', 'Major Proposals'].map((item, i) => (
+            <TouchableOpacity key={i} style={styles.card}>
+              <Text style={styles.cardTitle}>{item}</Text>
+            </TouchableOpacity>
+          ))}
+Expr in src/screens/auth/LoginScreen.tsx:60: {isOfficial && (
+              <View style={styles.rolesContainer}>
+                <Text style={styles.rolesLabel}>Select Role:</Text>
+                <View style={styles.rolesGrid}>
+                  {roles.map((role) => (
+                    <TouchableOpacity
+                      key={role.value}
+                      style={[styles.roleCard, selectedRole === role.value && styles.roleCardActive]}
+                      onPress={() => setSelectedRole(role.value)}
+                    >
+                      <Icon 
+                        name={role.icon} 
+                        size={24} 
+                        color={selectedRole === role.value ? '#ffffff' : '#2D6A4F'} 
+                      />
+                      <Text style={[styles.roleText, selectedRole === role.value && styles.roleTextActive]}>
+                        {role.label}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </View>
+            )}
+Expr in src/screens/auth/LoginScreen.tsx:64: {roles.map((role) => (
+                    <TouchableOpacity
+                      key={role.value}
+                      style={[styles.roleCard, selectedRole === role.value && styles.roleCardActive]}
+                      onPress={() => setSelectedRole(role.value)}
+                    >
+                      <Icon 
+                        name={role.icon} 
+                        size={24} 
+                        color={selectedRole === role.value ? '#ffffff' : '#2D6A4F'} 
+                      />
+                      <Text style={[styles.roleText, selectedRole === role.value && styles.roleTextActive]}>
+                        {role.label}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+Expr in src/screens/auth/LoginScreen.tsx:112: {!isOfficial && (
+              <TouchableOpacity style={styles.forgotPassword}>
+                <Text style={styles.forgotPasswordText}>Don't have an account? Sign up</Text>
+              </TouchableOpacity>
+            )}
+Expr in src/navigation/RootNavigator.tsx:60: {userRole === null ? (
+        // Not logged in
+        <Stack.Screen name="Login" component={LoginScreen} />
+      ) : userRole === 'tourist' ? (
+        // Logged in as Tourist
+        <Stack.Screen name="TouristApp" component={TouristNavigator} />
+      ) : userRole === 'sbo' ? (
+        <Stack.Screen name="SBODashboard" component={SBODashboard} />
+      ) : userRole === 'division' ? (
+        <Stack.Screen name="DivisionDashboard" component={DivisionDashboard} />
+      ) : userRole === 'ranger' ? (
+        <Stack.Screen name="RangerDashboard" component={RangerDashboard} />
+      ) : (
+        <Stack.Screen name="StaffDashboard" component={StaffDashboard} />
+      )}
+Expr in src/context/AuthContext.tsx:22: {children}
